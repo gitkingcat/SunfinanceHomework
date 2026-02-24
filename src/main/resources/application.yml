@@ -4,8 +4,8 @@ spring:
       enabled: true
   data:
     redis:
-      host: localhost
-      port: 6379
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
       timeout: 2000ms
       lettuce:
         pool:
@@ -13,9 +13,9 @@ spring:
           max-idle: 20
           min-idle: 5
   datasource:
-    url: jdbc:postgresql://localhost:5434/racing
-    username: racing
-    password: racing
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5434/racing}
+    username: ${SPRING_DATASOURCE_USERNAME:racing}
+    password: ${SPRING_DATASOURCE_PASSWORD:racing}
     hikari:
       maximum-pool-size: 25
       minimum-idle: 5
